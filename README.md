@@ -1,5 +1,7 @@
 # Home
 
+[![一键部署到 Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/coco17-17/home)
+
 一个可通过配置文件支持多域名的 Vue 3 个人主页. 同一个 Cloudflare Worker 可以按域名切换站名, 图标和萌 ICP 备案. 页面包含动态导航, 随机壁纸, 一言, 本地时间, 天气和 IP 归属地.
 
 **Fork 后只改 [home.config.js](./home.config.js) 就能使用默认部署方案.** 可以直接在 GitHub 网页编辑, 不需要本地安装 Node.js, 配置数据库或提交 Cloudflare 密钥.
@@ -7,6 +9,12 @@
 [快速部署](#快速部署) · [多域名](#多域名) · [配置速查](#配置速查) · [接口适配](#接口适配) · [本地开发](#本地开发)
 
 ## 快速部署
+
+### 一键部署到 Cloudflare Workers
+
+点击顶部的 **Deploy to Cloudflare** 按钮, 按提示连接 GitHub, 确认新仓库和 Worker 的名称后部署. 首次部署使用本仓库的默认配置. 请在新仓库中按[首次修改](#首次修改)替换个人信息和备案, 提交后会自动重新部署.
+
+### 先修改配置再部署
 
 1. 在 GitHub 点击 **Fork**, 打开自己账号下的仓库.
 2. 编辑根目录的 [home.config.js](./home.config.js), 按下表替换示例内容, 提交到 `main`.
@@ -76,6 +84,7 @@ export const domains = [
 | `site.title`, `site.keywords`, `site.themeColor` | 标签页标题, 搜索关键词, 浏览器和应用主题色 |
 | `site.hello`, `site.welcome`, `site.contact` | 简介标题, 欢迎语和社交提示. 欢迎语为空时不弹出问候 |
 | `site.capsuleHello`, `site.capsuleText` | 点击简介打开时光胶囊后显示的文字 |
+| `site.repository` | 时光胶囊右上角的 GitHub 仓库地址, 留空隐藏按钮. 首页的个人 GitHub 链接由 `social` 单独配置 |
 | `site.fontCss` | 外部字体样式地址, 留空只用本地和系统字体 |
 | `social` | 每项包含 `name`, `href`, `icon`, 可选 `tip`. 图标对应 [public/images/icon/](./public/images/icon/) 下的 PNG 文件名, 省略扩展名. 支持 `mailto:` 和站内路径 |
 | `navigation` | 列表标题 `title`, 每页条数 `pageSize` (1 到 6), 动态地址 `url`, 请求超时 `timeoutMs` 和列表 `links` |
