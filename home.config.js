@@ -11,6 +11,7 @@ export const site = {
   contact: '通过这里联系我吧',
   capsuleHello: 'Oops !',
   capsuleText: '哎呀，这都被你发现了（ 再点击一次可关闭 ）',
+  repository: 'https://github.com/coco17-17/home',
   metaDescription: '一个默默无闻的主页',
   keywords: [author, '个人主页'],
   themeColor: '#424242',

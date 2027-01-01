@@ -24,6 +24,7 @@ function checkIcp(icp, field) {
 check(site.title?.trim() && site.author?.trim(), 'site', '需要填写 title 和 author')
 check(/^\d{4}-\d{2}-\d{2}$/.test(site.start) && !Number.isNaN(Date.parse(site.start)), 'site.start', '需要 YYYY-MM-DD 日期')
 checkIcp(site.moeIcp, 'site.moeIcp')
+if (site.repository) checkUrl(site.repository, 'site.repository')
 if (site.fontCss) checkUrl(site.fontCss, 'site.fontCss')
 
 check(domains.length, 'domains', '至少需要一组站名作为默认值')
