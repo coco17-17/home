@@ -23,7 +23,7 @@ pnpm preview
 
 ## Cloudflare Workers
 
-项目使用 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) 直接托管 `dist/`. `wrangler.jsonc` 中的 Worker 名称为 `noteloli-home`, 未绑定自定义域名或账户. 无需单独编写 Worker 请求处理脚本. IP 和天气请求由浏览器发出, 以便使用访客的出口 IP 定位.
+项目使用 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) 直接托管 `dist/`. 生产 Worker 为 `home`, 连接 GitHub 仓库 `coco17-17/home` 的 `main` 分支. `wrangler.jsonc` 让 Wrangler 在部署前调用 `pnpm run build`. IP 和天气请求由浏览器发出, 以便使用访客的出口 IP 定位.
 
 运行以下命令可在本地分别完成发布预检和 Workers 预览, 不会上传文件.
 
@@ -36,7 +36,7 @@ pnpm worker:dev
 
 入口和 `sw.js` 会重新验证缓存, 带内容哈希的 `/assets/*` 使用一年的不可变缓存. 导航到未匹配路径时返回首页.
 
-仅在准备正式发布时登录并核对目标账户, 然后使用 `pnpm worker:deploy`. 该命令会重新构建并发布 Worker. 已有 Pages 站点的自定义域名需要单独迁移.
+推送到 `main` 会触发 Cloudflare Workers Builds. 手动发布时应先登录并核对目标账户, 再运行 `pnpm worker:deploy`. 域名和路由在 Cloudflare 控制台管理.
 
 ## 修改内容
 
