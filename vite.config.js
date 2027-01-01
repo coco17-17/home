@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
+import links from './public/links.json' with { type: 'json' }
 
 export default defineConfig({
+  define: { __DEFAULT_LINKS__: JSON.stringify(links) },
   plugins: [
     vue(),
     VitePWA({

@@ -1,13 +1,14 @@
 <script setup>
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
-import { Link, ThLarge, Times } from '@vicons/fa'
+import { ThLarge, Times } from '@vicons/fa'
+import SiteLinks from './components/SiteLinks.vue'
 import Profile from './components/Profile.vue'
 import Clock from './components/Clock.vue'
 import Quote from './components/Quote.vue'
 import Capsule from './components/Capsule.vue'
 import Settings from './components/Settings.vue'
 import Wallpaper from './components/Wallpaper.vue'
-import { site, links } from './config.js'
+import { site } from './config.js'
 import { greeting } from './time.js'
 
 const viewport = matchMedia('(max-width: 720px)')
@@ -120,16 +121,7 @@ onUnmounted(() => {
             <Quote @notice="notify" />
             <Clock :now="now" />
           </div>
-          <h2><Link />网站列表</h2>
-          <nav class="sites" aria-label="网站列表">
-            <a
-              v-for="item in links" :key="item.name" class="glass" :href="item.href"
-              target="_blank" rel="noopener noreferrer" :aria-label="item.name"
-            >
-              <component :is="item.icon" /><span>{{ item.name }}</span>
-            </a>
-          </nav>
-          <div class="indicator"></div>
+          <SiteLinks />
         </section>
         <Capsule
           v-if="box" :now="now" :show-age="prefs.siteStartShow"

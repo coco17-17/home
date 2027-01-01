@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { getLocation, getQuote, getWeather } from '../src/api.js'
-import { links, services, wallpaper } from '../src/config.js'
+import { services, wallpaper } from '../src/config.js'
+import links from '../public/links.json' with { type: 'json' }
 import { formatClock, greeting, progress, siteAge } from '../src/time.js'
 
 test('首页入口及桌面和移动壁纸配置', () => {
-  assert.equal(new Set(links.map(item => item.href)).size, 6)
+  assert.equal(new Set(links.map(item => item.href)).size, links.length)
+  for (const { name, href } of links) {
+    assert.ok(name.trim())
+    assert.match(new URL(href).protocol, /^https?:$/)
+  }
   assert.equal(wallpaper.desktop, 'https://t.alcy.cc/pc')
   assert.equal(wallpaper.mobile, 'https://t.alcy.cc/mp')
 })

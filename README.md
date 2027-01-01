@@ -42,7 +42,8 @@ pnpm worker:dev
 
 | 文件 | 用途 |
 | --- | --- |
-| `src/config.js` | 标题文字, 简介, 建站日期, 社交地址, 网站入口, 壁纸和接口地址 |
+| `src/config.js` | 标题文字, 简介, 建站日期, 社交地址, 壁纸和接口地址 |
+| `public/links.json` | 右侧网站列表, 按数组顺序显示 |
 | `index.html`, `vite.config.js` | 页面标题, 搜索描述, PWA 名称与图标 |
 | `src/components/Profile.vue`, `src/style.css` | 个人信息, 字体, 布局和响应式样式 |
 | `src/App.vue` | 页脚署名和萌ICP备20278886号链接 |
@@ -50,7 +51,9 @@ pnpm worker:dev
 | `src/api.js`, `src/components/Clock.vue` | IP 地区, 天气查询和显示 |
 | `public/_headers` | 静态站点响应头 |
 
-原站 Email 入口只配置了 `mailto:`, 可在 `src/config.js` 的 `social` 中填写收件地址. 首页 GitHub 图标指向 [coco17-17](https://github.com/coco17-17), X 图标指向 [@mikarox7](https://x.com/mikarox7), 设置页的源码入口指向项目仓库. BiliBili 沿用原站的公共首页地址. 网抑云保留为普通外链, 主页不会加载或播放音频.
+网站列表在打开主页时读取 `/links.json`. 每个入口有 `name` (名称), `href` (完整网址) 和 `icon` (可选图标). 图标可选 `code`, `server`, `folder`, `fire`, 省略时使用链接图标. 每页最多 6 项, 4 项时自动排成两行两列. 修改 `public/links.json` 并推送到 `main` 后, 等待 Worker 发布完成再刷新主页. 网络异常时使用构建时的列表.
+
+原站 Email 入口只配置了 `mailto:`, 可在 `src/config.js` 的 `social` 中填写收件地址. 首页 GitHub 图标指向 [coco17-17](https://github.com/coco17-17), X 图标指向 [@mikarox7](https://x.com/mikarox7), 设置页的源码入口指向项目仓库. BiliBili 沿用原站的公共首页地址.
 
 ## 交互
 

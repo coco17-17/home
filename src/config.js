@@ -1,5 +1,3 @@
-import { Blog, Cloud, CompactDisc, Compass, Fire, LaptopCode } from '@vicons/fa'
-
 export const site = {
   name: 'noteloli',
   suffix: '.click',
@@ -17,15 +15,6 @@ export const social = [
   { name: 'BiliBili', icon: 'bilibili', tip: '(゜-゜)つロ 干杯 ~', href: 'https://bilibili.com' },
   { name: 'Email', icon: 'email', tip: '来封 Email ~', href: 'mailto:' },
   { name: 'X (Twitter)', icon: 'twitter', tip: 'X @mikarox7', href: 'https://x.com/mikarox7' },
-]
-
-export const links = [
-  { name: 'Bing', icon: Blog, href: 'https://www.bing.com' },
-  { name: '网抑云', icon: CompactDisc, href: 'https://music.noteloli.click' },
-  { name: 'ChatGPT', icon: LaptopCode, href: 'https://chat.noteloli.click' },
-  { name: '起始页', icon: Compass, href: 'https://nav.imsyy.top/' },
-  { name: '今日热榜', icon: Fire, href: 'https://hot.vvhan.com' },
-  { name: 'Clash', icon: Cloud, href: 'https://clash.yinfuyun.click' },
 ]
 
 export const wallpaper = {
