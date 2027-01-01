@@ -9,7 +9,6 @@ export const site = {
   description: '一个建立于 21 世纪的小站，存活于互联网的边缘',
   extra: '您可在此编写任意内容',
   filing: 'Ciallo～(∠・ω< )',
-  credit: 'https://github.com/imsyy/home',
 }
 
 export const social = [
