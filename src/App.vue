@@ -108,7 +108,7 @@ onUnmounted(() => {
       @notice="notify"
     />
     <div v-if="loading" class="loader" aria-hidden="true" @animationend.self="loading = false">
-      <i></i>{{ site.author }}の主页<small>加载中</small>
+      <i></i>{{ site.author }}<small>加载中</small>
     </div>
     <div v-show="!preview" class="foreground">
       <main>

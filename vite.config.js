@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
+import { site } from './src/config.js'
 import links from './public/links.json' with { type: 'json' }
 
 export default defineConfig({
@@ -10,8 +11,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'TTSGFCの主页',
-        short_name: 'TTSGFCの主页',
+        name: site.author,
+        short_name: site.author,
         description: '一个默默无闻的主页',
         lang: 'zh-CN',
         start_url: '/',

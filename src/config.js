@@ -7,7 +7,7 @@ export function siteBrand(hostname = '') {
 
 export const site = {
   ...siteBrand(globalThis.location?.hostname),
-  author: 'TTSGFC',
+  author: 'coco17-17',
   start: '2024-01-02',
   hello: 'Hello World !',
   description: '一个建立于 21 世纪的小站，存活于互联网的边缘',
