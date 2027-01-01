@@ -26,17 +26,6 @@ export function progress(now) {
   }))
 }
 
-export function siteAge(start, now) {
-  const [year, month, day] = start.split('-').map(Number)
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
-  let months = (now.getFullYear() - year) * 12 + now.getMonth() + 1 - month
-  if (now.getDate() < day) months--
-  const days = (today - Date.UTC(year, month - 1 + months, day)) / 86400000
-  const years = Math.floor(months / 12)
-  return [years && years + ' 年', months % 12 && months % 12 + ' 月', days + ' 天']
-    .filter(Boolean).join(' ')
-}
-
 export function greeting(hour) {
   return ['凌晨好', '早上好', '上午好', '中午好', '下午好', '傍晚好', '晚上好', '夜深了'][
     [6, 9, 12, 14, 17, 19, 22, 24].findIndex(limit => hour < limit)

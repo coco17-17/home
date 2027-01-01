@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
-import { site } from './src/config.js'
+import { site, wallpaper } from './src/config.js'
 import links from './public/links.json' with { type: 'json' }
 
 export default defineConfig({
@@ -26,7 +26,7 @@ export default defineConfig({
         })),
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,css,jpg,png,ico,ttf}'],
+        globPatterns: ['**/*.{html,js,css,png,ico,ttf}', wallpaper.fallback.slice(1)],
       },
     }),
   ],

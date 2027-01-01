@@ -60,17 +60,17 @@ pnpm worker:dev
 
 网站列表在打开主页时读取 `/links.json`. 每个入口有 `name` (名称), `href` (完整网址) 和 `icon` (可选图标). 图标可选 `code`, `server`, `folder`, `fire`, 省略时使用链接图标. 每页最多 6 项, 4 项时自动排成两行两列. 修改 `public/links.json` 并推送到 `main` 后, 等待 Worker 发布完成再刷新主页. 网络异常时使用构建时的列表.
 
-原站 Email 入口只配置了 `mailto:`, 可在 `src/config.js` 的 `social` 中填写收件地址. 首页 GitHub 图标指向 [coco17-17](https://github.com/coco17-17), X 图标指向 [@mikarox7](https://x.com/mikarox7), 设置页的源码入口指向项目仓库. BiliBili 沿用原站的公共首页地址.
+原站 Email 入口只配置了 `mailto:`, 可在 `src/config.js` 的 `social` 中填写收件地址. 首页 GitHub 图标指向 [coco17-17](https://github.com/coco17-17), X 图标指向 [@mikarox7](https://x.com/mikarox7). BiliBili 沿用原站的公共首页地址.
 
 ## 交互
 
-- 桌面点击简介打开时光胶囊, 点击右上方齿轮修改壁纸, 建站时长和底栏模糊. 鼠标中键点击空白处可切换壁纸预览, Esc 返回.
+- 桌面点击简介打开时光胶囊, 查看今天, 本周, 本月和本年的进度. 鼠标中键点击空白处可切换壁纸预览, Esc 返回.
 - 手机点击底部菜单打开网站列表, 点击顶部域名可在时钟与一言之间切换. 点击一言可重新获取.
 - 点击天气可查看本次访问的出口 IP 和地区, 也可重新查询. 位置是 IP 的大致归属地, 使用代理时可能显示代理所在地区.
-- 偏好保存在浏览器 localStorage 的 `data` 键中. IP, 地区和天气查询结果不写入本地存储.
+- IP, 地区和天气查询结果不写入本地存储.
 
 ## 外部服务
 
-- 随机动漫模式默认开启. 宽度超过 720px 请求 [桌面壁纸](https://t.alcy.cc/pc), 其余请求 [手机壁纸](https://t.alcy.cc/mp). 远程图片加载期间和失败时保留本地壁纸. 默认壁纸可手选 10 张本地图, 每日一图和随机风景也使用本地图库.
+- 每次打开主页都请求随机壁纸. 宽度超过 720px 请求 [桌面壁纸](https://t.alcy.cc/pc), 其余请求 [手机壁纸](https://t.alcy.cc/mp). 先显示本地默认图 `/images/background1.jpg`, 远程图片加载成功后再淡入. 断网, 图片无效或 10 秒超时时保留默认图.
 - [UAPI myip](https://uapis.cn/en/docs/api-reference/get-network-myip) 返回访客 IP 和地区. 按 [天气接口文档](https://uapis.cn/en/docs/api-reference/get-misc-weather) 使用城市名查询天气, 无法确定城市或查询失败时尝试无参数定位. 浏览器直接请求 UAPI, 不需要在项目中配置密钥.
 - [一言](https://v1.hitokoto.cn) 请求失败时保留当前句子. 正文字体使用原站的 HarmonyOS 外部样式, 不可用时回退到系统字体.

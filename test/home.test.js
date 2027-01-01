@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import test from 'node:test'
 import { getLocation, getQuote, getWeather } from '../src/api.js'
 import { services, siteBrand, social, wallpaper } from '../src/config.js'
 import links from '../public/links.json' with { type: 'json' }
-import { formatClock, greeting, progress, siteAge } from '../src/time.js'
+import { formatClock, greeting, progress } from '../src/time.js'
 import worker from '../worker.js'
 
 test('主域名和 www, h 入口共用站名, 首页链接保持当前域名', () => {
@@ -35,6 +36,7 @@ test('首页入口及桌面和移动壁纸配置', () => {
   }
   assert.equal(wallpaper.desktop, 'https://t.alcy.cc/pc')
   assert.equal(wallpaper.mobile, 'https://t.alcy.cc/mp')
+  assert.ok(existsSync(new URL('../public' + wallpaper.fallback, import.meta.url)))
 })
 
 test('根据 myip 地区查询城市, 保留零度和接口自带的风力单位', async t => {
@@ -81,6 +83,5 @@ test('午夜切换日期, 闰年按 366 天计算, 星期一为一周起点', ()
   })
   assert.deepEqual(progress(now).map(period => period.remaining), [24, 7, 31, 366])
   assert.deepEqual(progress(new Date(2024, 1, 29, 23)).map(period => period.passed), [23, 3, 28, 59])
-  assert.equal(siteAge('2024-01-02', new Date(2027, 0, 1)), '2 年 11 月 30 天')
   assert.equal(greeting(12), '中午好')
 })

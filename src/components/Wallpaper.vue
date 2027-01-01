@@ -2,34 +2,27 @@
 import { computed, ref, watch } from 'vue'
 import { wallpaper } from '../config.js'
 
-const props = defineProps({ mobile: Boolean, mode: String, selected: Number, preview: Boolean })
-const emit = defineEmits(['notice'])
-const today = new Date()
-const day = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000
-const randomIndex = 1 + Math.floor(Math.random() * wallpaper.localCount)
-const local = computed(() => {
-  let index = props.selected
-  if (props.mode === '1') index = 1 + day % wallpaper.localCount
-  if (props.mode === '2') index = randomIndex
-  return `/images/background${index}.jpg`
-})
-const remote = computed(() => {
-  if (props.mode !== '3') return ''
-  return props.mobile ? wallpaper.mobile : wallpaper.desktop
-})
-const loaded = ref(false)
-watch(remote, () => { loaded.value = false })
+const props = defineProps({ mobile: Boolean, preview: Boolean })
+const remote = computed(() => props.mobile ? wallpaper.mobile : wallpaper.desktop)
+const status = ref('loading')
+
+watch(remote, (_, __, onCleanup) => {
+  status.value = 'loading'
+  const timer = setTimeout(() => {
+    if (status.value === 'loading') status.value = 'failed'
+  }, 10000)
+  onCleanup(() => clearTimeout(timer))
+}, { immediate: true })
 </script>
 
 <template>
   <div class="wallpaper" :class="{ preview }">
-    <img :src="local" alt="" fetchpriority="high" />
+    <img :src="wallpaper.fallback" alt="" fetchpriority="high" />
     <img
-      v-if="remote" :key="remote" :src="remote" alt="" :class="{ ready: loaded }"
-      referrerpolicy="no-referrer" @load="loaded = true"
-      @error="emit('notice', '壁纸加载失败，已临时切换回默认')"
+      v-if="status !== 'failed'" :key="remote" :src="remote" alt="" :class="{ ready: status === 'ready' }"
+      referrerpolicy="no-referrer" @load="status = 'ready'" @error="status = 'failed'"
     />
-    <a v-if="preview" :href="loaded ? remote : local" target="_blank" rel="noopener noreferrer" download>
+    <a v-if="preview" :href="status === 'ready' ? remote : wallpaper.fallback" target="_blank" rel="noopener noreferrer" download>
       下载壁纸
     </a>
   </div>

@@ -11,7 +11,6 @@ export const site = {
   start: '2024-01-02',
   hello: 'Hello World !',
   description: '一个建立于 21 世纪的小站，存活于互联网的边缘',
-  extra: '您可在此编写任意内容',
   filing: 'Ciallo～(∠・ω< )',
 }
 
@@ -26,7 +25,7 @@ export const social = [
 export const wallpaper = {
   desktop: 'https://t.alcy.cc/pc',
   mobile: 'https://t.alcy.cc/mp',
-  localCount: 10,
+  fallback: '/images/background1.jpg',
 }
 
 export const services = {
