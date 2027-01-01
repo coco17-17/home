@@ -11,7 +11,6 @@ const tip = ref('')
 <template>
   <section class="profile">
     <h1>
-      <img src="/images/icon/logo.jpg" alt="" width="120" height="120" />
       <span class="brand">{{ site.name }}<small>{{ site.suffix }}</small></span>
     </h1>
     <button
@@ -43,15 +42,8 @@ const tip = ref('')
 <style scoped>
 .profile { transform: translateY(20px); min-width: 0; }
 h1, .description, .social { width: min(460px, 100%); }
-h1 {
-  display: flex;
-  align-items: center;
-  gap: min(22px, 4vw);
-  font-weight: normal;
-  container-type: inline-size;
-}
-h1 img { width: min(120px, 27cqw); height: auto; border-radius: 50%; }
-.brand { transform: translateY(-8px); font-size: min(5rem, 16.5cqw); }
+h1 { text-align: center; container-type: inline-size; }
+.brand { font-size: min(6rem, 22cqw); text-shadow: 0 2px 12px #0004; }
 .description {
   display: flex;
   padding: 1rem;
@@ -85,12 +77,7 @@ h1 img { width: min(120px, 27cqw); height: auto; border-radius: 50%; }
 }
 @media (max-width: 720px) {
   h1, .description { width: 100%; }
-  h1 { gap: 4vw; min-height: 128px; }
-  h1 img { max-width: 100px; }
-  .brand { font-size: min(4.5rem, 16.5cqw); }
-}
-@media (min-width: 721px) and (max-width: 840px) {
-  h1 { gap: 12px; }
+  .brand { font-size: min(5rem, 22cqw); }
 }
 @media (max-width: 380px) {
   .copy { margin-inline: 8px; font-size: .9rem; }

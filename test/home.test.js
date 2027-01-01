@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { getLocation, getQuote, getWeather } from '../src/api.js'
-import { services, wallpaper } from '../src/config.js'
+import { services, siteBrand, social, wallpaper } from '../src/config.js'
 import links from '../public/links.json' with { type: 'json' }
 import { formatClock, greeting, progress, siteAge } from '../src/time.js'
+
+test('主域名和 www, h 入口共用站名, 首页链接保持当前域名', () => {
+  for (const prefix of ['', 'www.', 'h.']) {
+    assert.deepEqual(siteBrand(prefix + 'yf01.top'), { name: 'yf01', suffix: '.top' })
+    assert.deepEqual(siteBrand(prefix + 'noteloli.click'), { name: 'noteloli', suffix: '.click' })
+  }
+  assert.deepEqual(siteBrand('home.icoco.workers.dev'), siteBrand('noteloli.click'))
+  assert.equal(social.find(item => item.name === '首页').href, '/')
+})
 
 test('首页入口及桌面和移动壁纸配置', () => {
   assert.equal(new Set(links.map(item => item.href)).size, links.length)

@@ -1,6 +1,12 @@
+export function siteBrand(hostname = '') {
+  const domain = hostname.toLowerCase().replace(/^(?:www|h)\./, '')
+  return domain === 'yf01.top'
+    ? { name: 'yf01', suffix: '.top' }
+    : { name: 'noteloli', suffix: '.click' }
+}
+
 export const site = {
-  name: 'noteloli',
-  suffix: '.click',
+  ...siteBrand(globalThis.location?.hostname),
   author: 'TTSGFC',
   start: '2024-01-02',
   hello: 'Hello World !',
@@ -10,7 +16,7 @@ export const site = {
 }
 
 export const social = [
-  { name: '首页', icon: 'candle', tip: '首页', href: 'https://www.noteloli.click' },
+  { name: '首页', icon: 'candle', tip: '首页', href: '/' },
   { name: 'GitHub', icon: 'github', tip: '去 GitHub 看看', href: 'https://github.com/coco17-17' },
   { name: 'BiliBili', icon: 'bilibili', tip: '(゜-゜)つロ 干杯 ~', href: 'https://bilibili.com' },
   { name: 'Email', icon: 'email', tip: '来封 Email ~', href: 'mailto:' },
