@@ -19,7 +19,24 @@ pnpm build
 pnpm preview
 ```
 
-使用 Cloudflare Pages 时, 构建命令为 `pnpm build`, 输出目录为 `dist`. 直接上传时将 `dist` 的内容打包, 确保 `index.html` 位于 ZIP 根目录. 生产构建会生成 PWA 清单和 Service Worker. 第一次联网访问并缓存完成后可离线打开主页.
+生产构建输出到 `dist/`, 包含 PWA 清单和 Service Worker. 第一次联网访问并缓存完成后可离线打开主页.
+
+## Cloudflare Workers
+
+项目使用 [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) 直接托管 `dist/`. `wrangler.jsonc` 中的 Worker 名称为 `noteloli-home`, 未绑定自定义域名或账户. 无需单独编写 Worker 请求处理脚本. IP 和天气请求由浏览器发出, 以便使用访客的出口 IP 定位.
+
+运行以下命令可在本地分别完成发布预检和 Workers 预览, 不会上传文件.
+
+```sh
+pnpm worker:check
+pnpm worker:dev
+```
+
+预览地址为 [http://127.0.0.1:8799](http://127.0.0.1:8799). `worker:dev` 在启动时构建一次. 编辑 Vue 组件时使用 `pnpm dev` 获取热更新.
+
+入口和 `sw.js` 会重新验证缓存, 带内容哈希的 `/assets/*` 使用一年的不可变缓存. 导航到未匹配路径时返回首页.
+
+仅在准备正式发布时登录并核对目标账户, 然后使用 `pnpm worker:deploy`. 该命令会重新构建并发布 Worker. 已有 Pages 站点的自定义域名需要单独迁移.
 
 ## 修改内容
 
@@ -28,6 +45,7 @@ pnpm preview
 | `src/config.js` | 标题文字, 简介, 建站日期, 社交地址, 网站入口, 壁纸和接口地址 |
 | `index.html`, `vite.config.js` | 页面标题, 搜索描述, PWA 名称与图标 |
 | `src/components/Profile.vue`, `src/style.css` | 个人信息, 字体, 布局和响应式样式 |
+| `src/App.vue` | 页脚署名和萌ICP备20278886号链接 |
 | `public/images/`, `public/font/` | 本地壁纸, 图标和字体 |
 | `src/api.js`, `src/components/Clock.vue` | IP 地区, 天气查询和显示 |
 | `public/_headers` | 静态站点响应头 |
