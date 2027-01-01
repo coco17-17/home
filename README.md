@@ -1,1 +1,48 @@
-# home
+# TTSGFCの主页
+
+按 [noteloli.click](https://noteloli.click/) 的线上页面重写的 Vue 3 个人主页. 保留原站 [imsyy/home](https://github.com/imsyy/home) 的设计署名, 壁纸, 字体和图标来自原 Cloudflare Pages 部署. 仓库中的组件是重新编写的, 不依赖原站编译后的 JavaScript 或 CSS.
+
+## 本地开发
+
+```sh
+nvm install
+nvm use
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+## 测试和生产构建
+
+```sh
+pnpm test
+pnpm build
+pnpm preview
+```
+
+使用 Cloudflare Pages 时, 构建命令为 `pnpm build`, 输出目录为 `dist`. 直接上传时将 `dist` 的内容打包, 确保 `index.html` 位于 ZIP 根目录. 生产构建会生成 PWA 清单和 Service Worker. 第一次联网访问并缓存完成后可离线打开主页.
+
+## 修改内容
+
+| 文件 | 用途 |
+| --- | --- |
+| `src/config.js` | 标题文字, 简介, 建站日期, 社交地址, 网站入口, 壁纸和接口地址 |
+| `index.html`, `vite.config.js` | 页面标题, 搜索描述, PWA 名称与图标 |
+| `src/components/Profile.vue`, `src/style.css` | 个人信息, 字体, 布局和响应式样式 |
+| `public/images/`, `public/font/` | 本地壁纸, 图标和字体 |
+| `src/api.js`, `src/components/Clock.vue` | IP 地区, 天气查询和显示 |
+| `public/_headers` | 静态站点响应头 |
+
+原站 Email 入口只配置了 `mailto:`, 可在 `src/config.js` 的 `social` 中填写收件地址. GitHub, BiliBili 和 Twitter 也沿用原站的公共首页地址. 网抑云保留为普通外链, 主页不会加载或播放音频.
+
+## 交互
+
+- 桌面点击简介打开时光胶囊, 点击右上方齿轮修改壁纸, 建站时长和底栏模糊. 鼠标中键点击空白处可切换壁纸预览, Esc 返回.
+- 手机点击底部菜单打开网站列表, 点击顶部域名可在时钟与一言之间切换. 点击一言可重新获取.
+- 点击天气可查看本次访问的出口 IP 和地区, 也可重新查询. 位置是 IP 的大致归属地, 使用代理时可能显示代理所在地区.
+- 偏好保存在浏览器 localStorage 的 `data` 键中. IP, 地区和天气查询结果不写入本地存储.
+
+## 外部服务
+
+- 随机动漫模式默认开启. 宽度超过 720px 请求 [桌面壁纸](https://t.alcy.cc/pc), 其余请求 [手机壁纸](https://t.alcy.cc/mp). 远程图片加载期间和失败时保留本地壁纸. 默认壁纸可手选 10 张本地图, 每日一图和随机风景也使用本地图库.
+- [UAPI myip](https://uapis.cn/en/docs/api-reference/get-network-myip) 返回访客 IP 和地区. 按 [天气接口文档](https://uapis.cn/en/docs/api-reference/get-misc-weather) 使用城市名查询天气, 无法确定城市或查询失败时尝试无参数定位. 浏览器直接请求 UAPI, 不需要在项目中配置密钥.
+- [一言](https://v1.hitokoto.cn) 请求失败时保留当前句子. 正文字体使用原站的 HarmonyOS 外部样式, 不可用时回退到系统字体.
