@@ -1,6 +1,6 @@
 # Home
 
-用 Vue 3 搭建的个人主页, 支持一个 Cloudflare Worker 托管多个域名. 每组域名可以显示不同的站名, 图标和萌 ICP 备案. 页面包含动态导航, 随机壁纸, 一言, 本地时间, 天气和 IP 归属地.
+一个可通过配置文件支持多域名的 Vue 3 个人主页. 同一个 Cloudflare Worker 可以按域名切换站名, 图标和萌 ICP 备案. 页面包含动态导航, 随机壁纸, 一言, 本地时间, 天气和 IP 归属地.
 
 **Fork 后只改 [home.config.js](./home.config.js) 就能使用默认部署方案.** 可以直接在 GitHub 网页编辑, 不需要本地安装 Node.js, 配置数据库或提交 Cloudflare 密钥.
 
@@ -24,11 +24,11 @@
 | `social` | 改为自己的 GitHub, 邮箱和社交链接, 删除不用的项 |
 | `navigation.links` | 替换右侧网站列表. 如果不需要导航, 可以填空数组 |
 
-暂时没有域名时, 将配置文件中原有的整个 `domains` 段替换为以下内容. 其余配置保留.
+暂时没有域名时, 将配置文件中原有的整个 `domains` 段替换为以下内容. 这样首页大字会直接使用文件顶部的 `author`, 无需重复填写. 其余配置保留.
 
 ```js
 export const domains = [
-  { hosts: [], name: 'MyHome', suffix: '', moeIcp: null },
+  { hosts: [], name: author, suffix: '', moeIcp: null },
 ]
 ```
 
@@ -45,6 +45,8 @@ export const domains = [
 | 构建变量和密钥 | 默认无需添加 |
 
 Wrangler 部署前会自动运行 `pnpm run build`, 将 `dist/` 作为静态资源上传. 控制台的构建命令留空可以避免重复构建. 如果自己的账号已有同名 Worker, 请先把 [wrangler.jsonc](./wrangler.jsonc) 的 `name` 改为未占用的名称, 再用相同名称创建项目. 详见 [Workers Builds 配置](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
+
+部署后打开站点的 `/links.json` 可以核对实际发布的导航. 修改导航只需编辑 `navigation.links`, 旧版的 `public/links.json` 已改为构建时生成. 设为外部导航地址时, 这里仍然显示本地备用列表.
 
 ## 多域名
 
@@ -110,7 +112,7 @@ export const domains = [
 | `services.weather` | [UAPI 天气](https://uapis.cn/en/docs/api-reference/get-misc-weather) 按城市查询, 无法确定城市时尝试无参查询 | 只显示可用的地区信息 |
 | `services.quote` | [一言](https://hitokoto.cn/) 提供文字和出处, 点击可换一句 | 显示 `fallback` 中的固定文字 |
 
-更换接口时, 修改对应的 `url` 和 `fields`. 保留字段左侧的名称, 将右侧改为返回 JSON 中的路径. 例如接口返回 `{"data":{"line":"早安","book":"日记"}}`, 可将 `services.quote` 改为以下对象.
+更换接口时, 修改对应的 `url` 和 `fields`. 保留字段左侧的名称, 将右侧改为返回 JSON 中的路径. 天气需要映射 `weather` 和 `temperature`, 一言需要映射 `text`. 例如接口返回 `{"data":{"line":"早安","book":"日记"}}`, 可将 `services.quote` 改为以下对象.
 
 ```js
 quote: {
@@ -121,6 +123,8 @@ quote: {
 ```
 
 天气接口的 `cityParam` 控制查询参数名, 默认是 `city`, 留空则不传城市. 所有 `timeoutMs` 单位均为毫秒. 目前支持 GET 和 JSON 字段映射, 其他请求协议或数据转换需调整 [src/api.js](./src/api.js).
+
+如果希望只用本地资源, 将三个接口的 `url`, `site.fontCss`, `wallpaper.desktop`, `wallpaper.mobile` 和 `navigation.url` 全部设为 `''`. 页面会使用本地壁纸, 一言备用文字和内置导航, 同时保留日期与时钟. IP 和地区不会写入浏览器存储.
 
 ## 本地开发
 
