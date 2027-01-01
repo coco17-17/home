@@ -45,7 +45,7 @@ export const navigation = {
   links: [
     { name: 'New API', icon: 'code', href: 'https://new-api.teic.top' },
     { name: 'Sub2API', icon: 'server', href: 'https://sub2api.yf01.top' },
-    { name: 'List', icon: 'folder', href: 'https://list.yf01.top:8443' },
+    { name: '网盘', icon: 'folder', href: 'https://list.yf01.top:8443' },
     { name: '今日热榜', icon: 'fire', href: 'https://hot.vvhan.com' },
   ],
 }
