@@ -4,6 +4,7 @@ import { getLocation, getQuote, getWeather } from '../src/api.js'
 import { services, siteBrand, social, wallpaper } from '../src/config.js'
 import links from '../public/links.json' with { type: 'json' }
 import { formatClock, greeting, progress, siteAge } from '../src/time.js'
+import worker from '../worker.js'
 
 test('主域名和 www, h 入口共用站名, 首页链接保持当前域名', () => {
   for (const prefix of ['', 'www.', 'h.']) {
@@ -12,6 +13,18 @@ test('主域名和 www, h 入口共用站名, 首页链接保持当前域名', (
   }
   assert.deepEqual(siteBrand('home.icoco.workers.dev'), siteBrand('noteloli.click'))
   assert.equal(social.find(item => item.name === '首页').href, '/')
+})
+
+test('各域名的标签页, 旧地址及安装图标使用同一套标识', async () => {
+  const env = { ASSETS: { fetch: request => new URL(request.url).pathname } }
+  for (const prefix of ['', 'www.', 'h.']) {
+    for (const path of ['/favicon.ico', '/images/icon/favicon.ico', '/brand/apple-touch-icon.png', '/brand/192.png', '/brand/512.png']) {
+      const icon = path.split('/').pop()
+      const request = domain => new Request(`https://${prefix}${domain}${path}`)
+      assert.equal(await worker.fetch(request('yf01.top'), env), '/yf01/' + icon)
+      assert.equal(await worker.fetch(request('noteloli.click'), env), icon === 'favicon.ico' ? '/favicon.ico' : path)
+    }
+  }
 })
 
 test('首页入口及桌面和移动壁纸配置', () => {

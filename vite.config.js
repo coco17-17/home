@@ -18,10 +18,10 @@ export default defineConfig({
         display: 'standalone',
         background_color: '#424242',
         theme_color: '#424242',
-        icons: [48, 72, 96, 128, 144, 192, 512].map(size => ({
-          src: `/images/icon/${size}.${size < 96 ? 'png' : 'jpg'}`,
+        icons: [192, 512].map(size => ({
+          src: `/brand/${size}.png`,
           sizes: `${size}x${size}`,
-          type: size < 96 ? 'image/png' : 'image/jpeg',
+          type: 'image/png',
         })),
       },
       workbox: {

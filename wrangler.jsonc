@@ -1,12 +1,15 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "home",
+  "main": "worker.js",
   "compatibility_date": "2026-12-17",
   "build": {
     "command": "pnpm run build"
   },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/favicon.ico", "/images/icon/favicon.ico", "/brand/*"],
     "not_found_handling": "single-page-application"
   }
 }
