@@ -145,6 +145,7 @@ onUnmounted(() => {
         <a :href="`https://${site.name}${site.suffix}`">{{ site.author }}</a>
         <span class="credit"> &amp; Made by <a :href="site.credit" target="_blank" rel="noopener">imsyy</a></span>
         &amp; <a target="_blank" href="https://beian.miit.gov.cn" rel="noopener">{{ site.filing }}</a>
+        <a class="moe-icp" href="https://icp.gov.moe/20278886.html" target="_blank" rel="noopener noreferrer">萌ICP备20278886号</a>
       </footer>
     </div>
     <Settings ref="settings" :prefs="prefs" />
