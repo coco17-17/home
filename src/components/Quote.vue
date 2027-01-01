@@ -1,13 +1,14 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { getQuote } from '../api.js'
+import { services } from '../config.js'
 
 const emit = defineEmits(['notice'])
-const quote = ref({ text: '我的终点，与幸福同在。', from: 'AIR' })
+const quote = ref(services.quote.fallback)
 const refreshing = ref(false)
 
 async function refresh() {
-  if (refreshing.value) return
+  if (!services.quote.url || refreshing.value) return
   refreshing.value = true
   try {
     quote.value = await getQuote()
@@ -22,9 +23,9 @@ onMounted(refresh)
 </script>
 
 <template>
-  <button class="glass quote" title="点击换一句" :aria-busy="refreshing" @click="refresh">
+  <button class="glass quote" :title="services.quote.url ? '点击换一句' : null" :disabled="!services.quote.url" :aria-busy="refreshing" @click="refresh">
     <span :key="quote.text">{{ quote.text }}</span>
-    <strong>-「 {{ quote.from }} 」</strong>
+    <strong v-if="quote.from">-「 {{ quote.from }} 」</strong>
   </button>
 </template>
 

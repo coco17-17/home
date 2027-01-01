@@ -19,22 +19,22 @@ const tip = ref('')
     >
       <QuoteLeft />
       <span class="copy" :key="open">
-        <span>{{ open ? 'Oops !' : site.hello }}</span>
-        {{ open ? '哎呀，这都被你发现了（ 再点击一次可关闭 ）' : site.description }}
+        <span>{{ open ? site.capsuleHello : site.hello }}</span>
+        {{ open ? site.capsuleText : site.description }}
       </span>
       <QuoteRight />
     </button>
-    <nav class="social" aria-label="社交链接">
+    <nav v-if="social.length" class="social" aria-label="社交链接">
       <div>
         <a
           v-for="item in social" :key="item.name" :href="item.href" :aria-label="item.name"
-          target="_blank" rel="noopener noreferrer" @mouseenter="tip = item.tip"
-          @mouseleave="tip = ''" @focus="tip = item.tip" @blur="tip = ''"
+          target="_blank" rel="noopener noreferrer" @mouseenter="tip = item.tip || item.name"
+          @mouseleave="tip = ''" @focus="tip = item.tip || item.name" @blur="tip = ''"
         >
           <img :src="`/images/icon/${item.icon}.png`" alt="" width="24" height="24" />
         </a>
       </div>
-      <span>{{ tip || '通过这里联系我吧' }}</span>
+      <span>{{ tip || site.contact }}</span>
     </nav>
   </section>
 </template>

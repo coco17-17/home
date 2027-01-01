@@ -1,24 +1,44 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
-import { site, wallpaper } from './src/config.js'
-import links from './public/links.json' with { type: 'json' }
+import { navigation, site, wallpaper } from './home.config.js'
+import './scripts/check-config.js'
+
+const links = JSON.stringify(navigation.links, null, 2) + '\n'
+
+function escapeHtml(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
 
 export default defineConfig({
-  define: { __DEFAULT_LINKS__: JSON.stringify(links) },
   plugins: [
     vue(),
+    {
+      name: 'home-config',
+      transformIndexHtml(html) {
+        return html.replace(/\{\{(\w+)\}\}/g, (_, key) => escapeHtml(site[key]))
+      },
+      configureServer(server) {
+        server.middlewares.use('/links.json', (req, res) => {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          res.end(links)
+        })
+      },
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'links.json', source: links })
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: site.author,
-        short_name: site.author,
-        description: '一个默默无闻的主页',
+        name: site.title,
+        short_name: site.title,
+        description: site.metaDescription,
         lang: 'zh-CN',
         start_url: '/',
         display: 'standalone',
-        background_color: '#424242',
-        theme_color: '#424242',
+        background_color: site.themeColor,
+        theme_color: site.themeColor,
         icons: [192, 512].map(size => ({
           src: `/brand/${size}.png`,
           sizes: `${size}x${size}`,

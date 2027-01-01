@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { formatClock } from '../time.js'
 import { getLocation, getWeather } from '../api.js'
+import { services } from '../config.js'
 
 const props = defineProps({ now: Date })
 const clock = computed(() => formatClock(props.now))
@@ -12,10 +13,10 @@ const details = ref(false)
 
 async function refresh() {
   loading.value = true
-  location.value = await getLocation().catch(() => null)
-  const city = location.value?.city
+  if (services.location.url) location.value = await getLocation().catch(() => null)
+  const city = services.weather.cityParam && location.value?.city
   try {
-    weather.value = await getWeather(city)
+    if (services.weather.url) weather.value = await getWeather(city)
   } catch {
     weather.value = city ? await getWeather().catch(() => null) : null
   } finally {
@@ -33,8 +34,10 @@ onMounted(refresh)
         <time :datetime="clock.date">{{ clock.label }}<span class="wide"> {{ clock.weekday }}</span></time>
         <time class="digits" :datetime="clock.time">{{ clock.time }}</time>
       </div>
-      <button class="weather" :disabled="loading" title="查看 IP 和地区" @click="details = true">
-        <template v-if="loading">正在获取天气...</template>
+      <button v-if="services.weather.url || services.location.url" class="weather" :disabled="loading"
+        :title="services.location.url ? '查看 IP 和地区' : '刷新天气'" @click="services.location.url ? details = true : refresh()">
+        <template v-if="loading">{{ services.weather.url ? '正在获取天气...' : '正在获取地区...' }}</template>
+        <template v-else-if="!services.weather.url">{{ location?.region || location?.city || '查看 IP 和地区' }}</template>
         <template v-else-if="weather">
           {{ weather.city }} {{ weather.summary }}<span class="wide"> {{ weather.wind }}</span>
         </template>

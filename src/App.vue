@@ -7,7 +7,7 @@ import Clock from './components/Clock.vue'
 import Quote from './components/Quote.vue'
 import Capsule from './components/Capsule.vue'
 import Wallpaper from './components/Wallpaper.vue'
-import { site } from './config.js'
+import { memorialDays, site } from './config.js'
 import { greeting } from './time.js'
 
 const viewport = matchMedia('(max-width: 720px)')
@@ -22,10 +22,7 @@ const message = ref('')
 const now = ref(new Date())
 const year = computed(() => now.value.getFullYear())
 const startYear = Number(site.start.slice(0, 4))
-const memorial = computed(() => ({
-  '4.4': '清明节', '5.12': '汶川大地震纪念日', '7.7': '中国人民抗日战争纪念日',
-  '9.18': '九·一八事变纪念日', '12.13': '南京大屠杀死难者国家公祭日',
-})[`${now.value.getMonth() + 1}.${now.value.getDate()}`])
+const memorial = computed(() => memorialDays[`${now.value.getMonth() + 1}.${now.value.getDate()}`])
 
 let timer, noticeTimer
 function notify(text, duration = 2300) {
@@ -63,7 +60,7 @@ onMounted(() => {
   window.addEventListener('mousedown', togglePreview)
   window.addEventListener('keydown', onKey)
   if (memorial.value) notify('今天是' + memorial.value, 14000)
-  else notify(greeting(now.value.getHours()) + '  欢迎来到我的主页', 3000)
+  else if (site.welcome) notify(greeting(now.value.getHours()) + '  ' + site.welcome, 3000)
 })
 onUnmounted(() => {
   clearInterval(timer)
@@ -81,7 +78,7 @@ onUnmounted(() => {
   >
     <Wallpaper :mobile="mobile" :preview="preview" />
     <div v-if="loading" class="loader" aria-hidden="true" @animationend.self="loading = false">
-      <i></i>{{ site.author }}<small>加载中</small>
+      <i></i>{{ site.title }}<small>加载中</small>
     </div>
     <div v-show="!preview" class="foreground">
       <main>
@@ -105,8 +102,8 @@ onUnmounted(() => {
         <span class="copyright">Copyright  </span>©
         <span v-if="year > startYear">{{ startYear }} - </span>{{ year }}
         <a href="/">{{ site.author }}</a>
-        &amp; {{ site.filing }}
-        <a class="moe-icp" href="https://icp.gov.moe/20278886.html" target="_blank" rel="noopener noreferrer">萌ICP备20278886号</a>
+        <template v-if="site.footerText"> &amp; {{ site.footerText }}</template>
+        <a v-if="site.moeIcp" class="moe-icp" :href="site.moeIcp.href" target="_blank" rel="noopener noreferrer">{{ site.moeIcp.text }}</a>
       </footer>
     </div>
     <div v-if="!mobile" ref="cursor" class="cursor" aria-hidden="true"></div>

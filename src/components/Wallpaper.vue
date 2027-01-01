@@ -10,7 +10,7 @@ watch(remote, (_, __, onCleanup) => {
   status.value = 'loading'
   const timer = setTimeout(() => {
     if (status.value === 'loading') status.value = 'failed'
-  }, 10000)
+  }, wallpaper.timeoutMs)
   onCleanup(() => clearTimeout(timer))
 }, { immediate: true })
 </script>
@@ -19,7 +19,7 @@ watch(remote, (_, __, onCleanup) => {
   <div class="wallpaper" :class="{ preview }">
     <img :src="wallpaper.fallback" alt="" fetchpriority="high" />
     <img
-      v-if="status !== 'failed'" :key="remote" :src="remote" alt="" :class="{ ready: status === 'ready' }"
+      v-if="remote && status !== 'failed'" :key="remote" :src="remote" alt="" :class="{ ready: status === 'ready' }"
       referrerpolicy="no-referrer" @load="status = 'ready'" @error="status = 'failed'"
     />
     <a v-if="preview" :href="status === 'ready' ? remote : wallpaper.fallback" target="_blank" rel="noopener noreferrer" download>
