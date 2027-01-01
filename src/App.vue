@@ -135,7 +135,7 @@ onUnmounted(() => {
         <span class="copyright">Copyright  </span>©
         <span v-if="year > startYear">{{ startYear }} - </span>{{ year }}
         <a href="/">{{ site.author }}</a>
-        &amp; <a target="_blank" href="https://beian.miit.gov.cn" rel="noopener">{{ site.filing }}</a>
+        &amp; {{ site.filing }}
         <a class="moe-icp" href="https://icp.gov.moe/20278886.html" target="_blank" rel="noopener noreferrer">萌ICP备20278886号</a>
       </footer>
     </div>
