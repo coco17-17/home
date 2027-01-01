@@ -148,6 +148,10 @@ pnpm dev
 
 如果构建提示 `home.config.js` 配置错误, 按字段路径检查重复域名, 网址, 备案信息和本地资源路径. 更新后仍看到旧版页面时, 等待离线缓存更新再刷新一次.
 
+## 项目参考
+
+[imsyy/home](https://github.com/imsyy/home)
+
 ## 许可证
 
-本项目的原创代码采用 [MIT License](./LICENSE). 第三方依赖, 壁纸, 字体和图标仍遵循各自的许可. 对外发布前请确认素材授权或替换为自己的资源.
+本项目的原创代码采用 [MIT License](https://github.com/coco17-17/home/blob/main/LICENSE). 第三方依赖, 壁纸, 字体和图标仍遵循各自的许可. 对外发布前请确认素材授权或替换为自己的资源.
