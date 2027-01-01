@@ -50,7 +50,7 @@ pnpm worker:dev
 | `src/api.js`, `src/components/Clock.vue` | IP 地区, 天气查询和显示 |
 | `public/_headers` | 静态站点响应头 |
 
-原站 Email 入口只配置了 `mailto:`, 可在 `src/config.js` 的 `social` 中填写收件地址. GitHub, BiliBili 和 Twitter 也沿用原站的公共首页地址. 网抑云保留为普通外链, 主页不会加载或播放音频.
+原站 Email 入口只配置了 `mailto:`, 可在 `src/config.js` 的 `social` 中填写收件地址. 首页 GitHub 图标指向 [coco17-17](https://github.com/coco17-17), X 图标指向 [@mikarox7](https://x.com/mikarox7), 设置页的源码入口指向项目仓库. BiliBili 沿用原站的公共首页地址. 网抑云保留为普通外链, 主页不会加载或播放音频.
 
 ## 交互
 

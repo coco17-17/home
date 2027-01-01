@@ -13,10 +13,10 @@ export const site = {
 
 export const social = [
   { name: '首页', icon: 'candle', tip: '首页', href: 'https://www.noteloli.click' },
-  { name: 'Github', icon: 'github', tip: '去 Github 看看', href: 'https://github.com' },
+  { name: 'GitHub', icon: 'github', tip: '去 GitHub 看看', href: 'https://github.com/coco17-17' },
   { name: 'BiliBili', icon: 'bilibili', tip: '(゜-゜)つロ 干杯 ~', href: 'https://bilibili.com' },
   { name: 'Email', icon: 'email', tip: '来封 Email ~', href: 'mailto:' },
-  { name: 'Twitter', icon: 'twitter', tip: '你懂的 ~', href: 'https://twitter.com' },
+  { name: 'X (Twitter)', icon: 'twitter', tip: 'X @mikarox7', href: 'https://x.com/mikarox7' },
 ]
 
 export const links = [
