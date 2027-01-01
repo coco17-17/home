@@ -1,6 +1,8 @@
 # TTSGFCの主页
 
-按 [noteloli.click](https://noteloli.click/) 的线上页面重写的 Vue 3 个人主页. 保留原站 [imsyy/home](https://github.com/imsyy/home) 的设计署名, 壁纸, 字体和图标来自原 Cloudflare Pages 部署. 仓库中的组件是重新编写的, 不依赖原站编译后的 JavaScript 或 CSS.
+这里是我的个人小站, 收着常用的网站, 也留了一角给今天的天气和一句偶遇的话.
+
+[noteloli.click](https://noteloli.click/) 和 [yf01.top](https://yf01.top/) 共用一套 Vue 3 主页, 通过 Cloudflare Workers 部署. 本地壁纸, 字体和社交图标沿用此前 Cloudflare Pages 部署中的资源.
 
 ## 本地开发
 
@@ -38,6 +40,10 @@ pnpm worker:dev
 
 推送到 `main` 会触发 Cloudflare Workers Builds. 手动发布时应先登录并核对目标账户, 再运行 `pnpm worker:deploy`. 域名和路由在 Cloudflare 控制台管理.
 
+两组域名共用一个 Worker. `yf01.top` 及其 `www`, `h` 入口显示 `yf01.top`, 使用蓝绿色 Y 图标. `noteloli.click` 及其 `www`, `h` 入口显示 `noteloli.click`, 使用粉紫色 N 图标. 本地和 workers.dev 预览默认使用 N. 首页和页脚作者链接始终回到当前域名的根目录.
+
+站名由浏览器根据域名选择. `worker.js` 复用同一规则提供标签页和应用图标. 单独托管 `dist/` 时没有 Worker, 图标默认使用 N.
+
 ## 修改内容
 
 | 文件 | 用途 |
@@ -45,8 +51,9 @@ pnpm worker:dev
 | `src/config.js` | 标题文字, 简介, 建站日期, 社交地址, 壁纸和接口地址 |
 | `public/links.json` | 右侧网站列表, 按数组顺序显示 |
 | `index.html`, `vite.config.js` | 页面标题, 搜索描述, PWA 名称与图标 |
+| `icons/`, `public/favicon.ico`, `public/brand/`, `public/yf01/` | 图标矢量源文件及两套浏览器和应用图标 |
 | `src/components/Profile.vue`, `src/style.css` | 个人信息, 字体, 布局和响应式样式 |
-| `src/App.vue` | 页脚署名和萌ICP备20278886号链接 |
+| `src/App.vue` | 页脚文字和萌ICP备20278886号链接 |
 | `public/images/`, `public/font/` | 本地壁纸, 图标和字体 |
 | `src/api.js`, `src/components/Clock.vue` | IP 地区, 天气查询和显示 |
 | `public/_headers` | 静态站点响应头 |
